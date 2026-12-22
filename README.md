@@ -2,6 +2,8 @@
 
 **Guitar from your first day to advanced, as one step-by-step path.**
 
+**Open it now:** [ismarwolf.github.io/fretpath](https://ismarwolf.github.io/fretpath/)
+
 FretPath is a guitar course you open in a web browser. It tells you exactly what to play next, why it matters and how you will know you have it, then gives you the tools to practise it and a ladder of real songs to play along the way.
 
 It is also available in **Brazilian Portuguese** (switch EN / PT-BR at the top of the page).
@@ -10,7 +12,9 @@ It was built from research into how the best-known courses order their material 
 
 ## How to open it
 
-Nothing to install. It is plain HTML, CSS and JavaScript.
+The easiest way is the live site: [ismarwolf.github.io/fretpath](https://ismarwolf.github.io/fretpath/). It works on a computer or a phone.
+
+To run it offline instead, there is nothing to install. It is plain HTML, CSS and JavaScript.
 
 1. On GitHub, press **Code → Download ZIP**, then unzip it. (Or `git clone` the repo.)
 2. Open `index.html` in Chrome, Edge, Firefox or Safari.

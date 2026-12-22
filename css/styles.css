@@ -345,6 +345,10 @@ input[type=range] { width: 100%; accent-color: var(--red); margin: 1rem 0; }
 .a-inkf { fill: var(--ink); stroke: none; }
 .a-thin { fill: none; stroke: var(--ink); stroke-width: 1; }
 .a-faint { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.a-thin.dash { stroke-dasharray: 3 3; opacity: .7; }
+.a-card-c { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
+.a-inkbar { fill: var(--ink); }
+.a-ghostbar { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 3 2; }
 .a-red { fill: var(--red); stroke: var(--red); stroke-width: 1.5; }
 .a-red-s { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
 .a-green-s { fill: none; stroke: var(--green); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }

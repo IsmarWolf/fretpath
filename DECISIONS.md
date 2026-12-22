@@ -82,7 +82,7 @@ The first drawings of hands (holding the pick, pressing a string) were too abstr
 1. **Plan before drawing:** the one thing the picture must teach, the clearest viewpoint, and the parts with real proportions (a hand has a palm, four fingers with three segments each, a thumb with two).
 2. **Build from simple parts:** fingers and arms are "tubes" (an outline stroke with a skin stroke on top), each part has an id comment in `js/art.js`, and parts are layered back to front.
 3. **Render and fix:** each drawing was rendered to PNG at 1x and 2x, in light and dark, and corrected over at least two rounds.
-4. **Blind check:** each picture, with every word removed, was shown to a fresh reviewer who had not seen the plan, with one question: "What does this picture show?". Results are in `BLINDCHECK.md`. A drawing that fails is removed until it passes.
+4. **Blind check:** every picture on the site, without its caption, was shown to a fresh reviewer who had not seen the plan, with one question: "What does this picture show?". Hand and body drawings lost every word; diagrams kept their notation and lost their prose. Six diagrams that read poorly (power chords, shuffle, slash chord, bend, CAGED, pentatonic boxes) were redrawn and passed a second reviewer. Results are in `BLINDCHECK.md`. A drawing that fails is redrawn or removed until it passes.
 
 
 ## Português do Brasil (PT-BR)

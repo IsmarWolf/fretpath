@@ -104,6 +104,15 @@
       out.push(rect(x1 + 1, top - 12, x2 - x1 - 2, gap * 5 + 24, 'a-band ' + (b.cls || ''), 0));
       if (b.label) out.push(text((x1 + x2) / 2, top - 16, b.label, 'a-tb', 'middle'));
     });
+    // brackets above the board (overlapping regions such as CAGED shapes or scale boxes), in rows
+    (o.brackets || []).forEach(function (b) {
+      var x1 = left + (b.from - from + (hasOpen ? 0 : 1)) * cw + 3;
+      var x2 = left + (b.to - from + 1 + (hasOpen ? 0 : 1)) * cw - 3;
+      var by = top - 10 - (b.row || 0) * 22;
+      out.push(path('M' + n(x1) + ' ' + n(by + 6) + ' V' + n(by) + ' H' + n(x2) + ' V' + n(by + 6), 'a-thin'));
+      out.push(circle((x1 + x2) / 2, by, 8, 'a-card-c'));
+      out.push(text((x1 + x2) / 2, by + 4, b.label, 'a-tb', 'middle'));
+    });
     // inlays
     [3, 5, 7, 9, 15, 17].forEach(function (m) { if (m >= Math.max(1, from) && m <= to) out.push(circle(fx(m), top + gap * 2.5, 4, 'a-inlay')); });
     [12].forEach(function (m) { if (m >= from && m <= to) { out.push(circle(fx(m), top + gap * 1.5, 4, 'a-inlay')); out.push(circle(fx(m), top + gap * 3.5, 4, 'a-inlay')); } });
@@ -431,7 +440,7 @@
     var chord = FP.chords && FP.chords.D;
     var b = [];
     b.push(embed(FP.chordSVG(chord, { width: 150 }), 225, 10, 150));
-    b.push(callout(200, 34, 240, 28, T('xMute'), 'end'));
+    b.push(callout(200, 34, 233, 30, T('xMute'), 'end'));
     b.push(callout(400, 22, 294, 26, T('oOpen'), 'start'));
     b.push(callout(400, 50, 340, 38, T('nutLine'), 'start'));
     b.push(callout(200, 70, 243, 62, T('fretLine'), 'end'));
@@ -617,14 +626,81 @@
   }
 
   function bendFig() {
-    var fb = fretboard({ from: 5, to: 11, width: 560, dots: [{ s: 3, f: 9, cls: 'ghost', label: '9' }], label: T('bendCap'),
+    var fb = fretboard({ from: 5, to: 11, width: 560, top: 40, dots: [{ s: 3, f: 7, label: '7', cls: 'red' }, { s: 3, f: 9, cls: 'ghost', label: '9' }], label: T('bendCap'),
       extra: [function (fx, sy) {
-        return path('M' + (fx(5) - 30) + ' ' + sy(3) + ' L' + (fx(7) - 18) + ' ' + sy(3) + ' Q' + fx(7) + ' ' + (sy(3) - 30) + ' ' + (fx(7) + 18) + ' ' + sy(3), 'a-red-s') +
-          circle(fx(7), sy(3) - 18, 8.5, 'a-dot') + text(fx(7), sy(3) - 14, '7', 'a-tdot', 'middle') +
-          arrow(fx(7) + 26, sy(3) + 4, fx(7) + 26, sy(3) - 30, 'a-red-s', 7) +
-          text(556, sy(1) - 6, T('matchFirst'), 'a-ts', 'end');
+        var x0 = fx(7), y0 = sy(3), x1 = fx(9), y1 = sy(3) - 34;
+        // the string pushed up: it leaves its line at the finger and arcs upward, ending in an arrow level with the target
+        return path('M' + n(x0) + ' ' + n(y0 - 10) + ' C' + n(x0) + ' ' + n(y1) + ' ' + n(x0 + 20) + ' ' + n(y1) + ' ' + n(x1 - 16) + ' ' + n(y1), 'a-red-s thick') +
+          '<polygon points="' + n(x1 - 4) + ',' + n(y1) + ' ' + n(x1 - 16) + ',' + n(y1 - 6) + ' ' + n(x1 - 16) + ',' + n(y1 + 6) + '" class="a-red"/>' +
+          line(x1, y1 + 6, x1, y0 - 11, 'a-thin dash') +
+          text(556, 14, T('matchFirst'), 'a-ts', 'end');
       }] });
     return fb.svg;
+  }
+
+  function powerFig() {
+    function one(name, root, rootS, fifthS, f, oct) {
+      var fb = fretboard({ from: 1, to: 6, width: 290, left: 26, top: 40, bottom: 46, label: name, names: false,
+        dots: [{ s: rootS, f: f, label: root, cls: 'red' }, { s: fifthS, f: f + 2, label: '5' }, { s: fifthS - 1, f: f + 2, label: root, cls: 'ghost' }],
+        extra: [function (fx, sy) {
+          var muted = [];
+          for (var s = 1; s <= 6; s++) {
+            var off = s !== rootS && s !== fifthS && s !== fifthS - 1;
+            muted.push(text(12, sy(s) + 4, off ? '×' : (s === 1 ? 'e' : OPEN[s - 1]), off ? 'a-tred' : 'a-ts', 'middle'));
+          }
+          return text(145, 22, name, 'a-tb big', 'middle') + muted.join('') + text(fx(f), sy(6) + 36, T('rootNames'), 'a-tred', 'middle');
+        }] });
+      return fb.svg.replace('<svg ', '<svg ');
+    }
+    var g = one('G5', 'G', 6, 5, 3), c = one('C5', 'C', 5, 4, 3);
+    return svg(600, 186, embed(g, 0, 0, 290) + embed(c, 310, 0, 290), T('powerCap'));
+  }
+
+  function slashFig() {
+    // a bass walk up the low strings: G, then G with B in the bass, then C
+    var fb = fretboard({ from: 0, to: 4, width: 560, top: 44, bottom: 60, label: T('slashCap'),
+      dots: [{ s: 6, f: 3, label: 'G', cls: 'red' }, { s: 5, f: 2, label: 'B', cls: 'red' }, { s: 5, f: 3, label: 'C', cls: 'red' }],
+      extra: [function (fx, sy) {
+        var G = [fx(3), sy(6)], B = [fx(2), sy(5)], C = [fx(3), sy(5)];
+        var names = ['G', 'G/B', 'C'], out = [];
+        out.push(arrow(G[0] - 9, G[1] - 4, B[0] + 10, B[1] + 4, 'a-red-s thick', 9));
+        out.push(arrow(B[0] + 11, B[1], C[0] - 11, C[1], 'a-red-s thick', 9));
+        [[G, 1, 1], [B, 2, -1], [C, 3, 1]].forEach(function (d) {
+          var x = d[0][0] + d[2] * 20, y = d[0][1];
+          out.push(circle(x, y, 7, 'a-card-c') + text(x, y + 4, String(d[1]), 'a-ts', 'middle'));
+        });
+        var bx = [150, 300, 450];
+        names.forEach(function (nm, i) {
+          out.push(text(bx[i], 22, (i + 1) + '  ' + nm, 'a-tb big', 'middle'));
+          if (i < 2) out.push(arrow(bx[i] + 42, 17, bx[i + 1] - 42, 17, 'a-thin', 6));
+        });
+        return out.join('');
+      }] });
+    return fb.svg;
+  }
+
+  function shuffleFig() {
+    // straight eighths above, shuffle (long-short) below, same four beats
+    var left = 110, bw = 112, out = [];
+    function row(y, ratio, cls, label) {
+      out.push(text(left - 16, y + 9, label, 'a-tb', 'end'));
+      for (var b = 0; b < 4; b++) {
+        var x = left + b * bw, a = bw * ratio;
+        out.push(rect(x + 2, y, a - 6, 12, cls, 6));
+        out.push(rect(x + a + 2, y, bw - a - 6, 12, cls, 6));
+      }
+    }
+    row(30, 0.5, 'a-ghostbar', T('straight'));
+    row(80, 2 / 3, 'a-inkbar', T('swing'));
+    for (var b = 0; b < 4; b++) {
+      var x = left + b * bw;
+      out.push(line(x, 20, x, 112, 'a-thin dash'));
+      out.push(text(x + 4, 134, String(b + 1), 'a-tb', 'start'));
+      out.push(text(x + bw * 1 / 3, 108, T('long'), 'a-tred', 'middle'));
+      out.push(text(x + bw * 5 / 6, 108, T('short'), 'a-ts', 'middle'));
+    }
+    out.push(line(left + 4 * bw, 20, left + 4 * bw, 112, 'a-thin dash'));
+    return svg(600, 144, out.join(''), T('shuffleCap'));
   }
 
   function vibratoFig() {
@@ -667,7 +743,7 @@
     var b = [];
     for (var i = 0; i < 4; i++) { b.push(rect(20 + i * 140, 40, 136, 60, 'a-cellp', 0)); b.push(text(28 + i * 140, 56, String(i + 1), 'a-tiny', 'start')); }
     b.push(path('M30 86 q 20 -30 40 -10 t 40 -14 t 30 10', 'a-ink thick'));
-    b.push(path('M310 86 q 20 -30 40 -10 t 40 -14 t 30 18', 'a-red-s thick'));
+    b.push(path('M310 86 q 20 -30 40 -10 q 22 16 42 2 q 18 -12 38 14', 'a-red-s thick'));
     b.push(text(90, 126, T('call'), 'a-tb', 'middle'));
     b.push(text(230, 126, T('space'), 'a-ts', 'middle'));
     b.push(text(370, 126, T('response'), 'a-tred', 'middle'));
@@ -708,13 +784,11 @@
     hammerPull: function () { return fig(tab({ events: [{ s: 3, f: 0 }, { s: 3, f: 2, hl: true }, { s: 3, f: 2 }, { s: 3, f: 0, hl: true }, { s: 2, f: 0 }, { s: 2, f: 3, hl: true }, { s: 2, f: 3 }, { s: 2, f: 0, hl: true }], arcs: [[0, 1, 'h'], [2, 3, 'p'], [4, 5, 'h'], [6, 7, 'p']] }), T('hpCap')); },
     push: function () { return fig(rhythm({ counts: C8.concat(['1', '&']), strokes: ['D', 'd', 'D', 'U', 'd', 'U', 'D', 'U', 'D', 'U'], accents: [7], marks: ['C', '', '', '', '', '', '', 'G!', '', ''] }), T('pushCap')); },
     pima: function () { return fig(pimaFig(), T('pimaCap'), true); },
-    power: function () { return fig(fretboard({ from: 1, to: 7, width: 560, dots: [{ s: 6, f: 3, label: 'G', cls: 'red' }, { s: 5, f: 5, label: '3' }, { s: 4, f: 5, label: '4' }, { s: 5, f: 3, label: 'C', cls: 'mustard' }, { s: 4, f: 5, label: '' , cls: 'ghost' }], label: T('powerCap'),
-      extra: [function (fx, sy) { return text(fx(3), sy(6) + 34, T('rootNames'), 'a-tred', 'middle'); }], bottom: 44 }).svg, T('powerCap'), true); },
+    power: function () { return '<figure class="art wide">' + powerFig() + '<figcaption>' + esc(T('powerCap')) + '</figcaption></figure>'; },
     palmMute: function () { return fig(palmMuteFig(), T('palmCap'), true); },
     blues12: function () { return fig(twelveBarFig(), T('blues12Cap'), true); },
-    shuffle: function () { return fig(rhythm({ counts: ['1', '', '2', '', '3', '', '4', ''], strokes: ['L', 's', 'L', 's', 'L', 's', 'L', 's'].map(function (s, i) { return i % 2 ? '' : 'L'; }), cw: 44, label: T('shuffleCap'),
-      marks: [T('long'), T('short'), T('long'), T('short'), T('long'), T('short'), T('long'), T('short')] }), T('shuffleCap')); },
-    slash: function () { return fig(fretboard({ from: 0, to: 4, width: 520, dots: [{ s: 6, f: 3, label: 'G', cls: 'red' }, { s: 5, f: 2, label: 'B', cls: 'red' }, { s: 5, f: 3, label: 'C', cls: 'red' }], links: [[6, 3, 5, 2], [5, 2, 5, 3]], label: T('slashCap') }).svg, T('slashCap'), true); },
+    shuffle: function () { return fig(shuffleFig(), T('shuffleCap'), true); },
+    slash: function () { return fig(slashFig(), T('slashCap'), true); },
     percussive: function () { return fig(strum('D U x U D U x U', C8), T('percCap')); },
     barres: function () {
       var e = fretboard({ from: 1, to: 5, width: 280, left: 26, barres: [{ f: 1, s1: 1, s2: 6 }], dots: [{ s: 6, f: 1, label: 'F', cls: 'red' }, { s: 5, f: 3, label: '3' }, { s: 4, f: 3, label: '4' }, { s: 3, f: 2, label: '2' }], label: T('eShape') });
@@ -726,10 +800,10 @@
     vibrato: function () { return fig(vibratoFig(), T('vibCap'), true); },
     pentaNeck: function () {
       var dots = [];
-      var penta = { 1: [0, 3, 5, 8, 10, 12, 15, 17], 2: [1, 3, 5, 8, 10, 13, 15], 3: [0, 2, 5, 7, 9, 12, 14, 17], 4: [0, 2, 5, 7, 10, 12, 14, 17], 5: [0, 3, 5, 7, 10, 12, 15, 17], 6: [0, 3, 5, 8, 10, 12, 15, 17] };
+      var penta = { 1: [0, 3, 5, 8, 10, 12, 15, 17], 2: [1, 3, 5, 8, 10, 13, 15, 17], 3: [0, 2, 5, 7, 9, 12, 14, 17], 4: [0, 2, 5, 7, 10, 12, 14, 17], 5: [0, 3, 5, 7, 10, 12, 15, 17], 6: [0, 3, 5, 8, 10, 12, 15, 17] };
       Object.keys(penta).forEach(function (s) { penta[s].forEach(function (f) { var nn = noteAt(Number(s), f); dots.push({ s: Number(s), f: f, r: 7, cls: nn === 'A' ? 'red' : 'dot' }); }); });
       return fig(fretboard({ from: 0, to: 17, width: 600, gap: 18, left: 26, dots: dots, label: T('pentaCap'),
-        bands: [{ from: 5, to: 8, label: '1', cls: 'b1' }, { from: 8, to: 10, label: '2', cls: 'b2' }, { from: 10, to: 13, label: '3', cls: 'b1' }, { from: 12, to: 15, label: '4', cls: 'b2' }, { from: 15, to: 17, label: '5', cls: 'b1' }], top: 30 }).svg, T('pentaCap'), true);
+        brackets: [{ from: 5, to: 8, label: '1', row: 1, cls: 'b1' }, { from: 7, to: 10, label: '2', row: 0, cls: 'b2' }, { from: 9, to: 13, label: '3', row: 1, cls: 'b1' }, { from: 12, to: 15, label: '4', row: 0, cls: 'b2' }, { from: 14, to: 17, label: '5', row: 1, cls: 'b1' }], top: 60 }).svg, T('pentaCap'), true);
     },
     notesMap: function () {
       var dots = [];
@@ -744,8 +818,8 @@
     caged: function () {
       var dots = [];
       for (var s = 1; s <= 6; s++) for (var f = 0; f <= 13; f++) if (noteAt(s, f) === 'C') dots.push({ s: s, f: f, label: 'C', cls: 'red', r: 8 });
-      return fig(fretboard({ from: 0, to: 13, width: 600, left: 26, top: 32, dots: dots, label: T('cagedCap'),
-        bands: [{ from: 0, to: 3, label: 'C', cls: 'b1' }, { from: 3, to: 5, label: 'A', cls: 'b2' }, { from: 5, to: 8, label: 'G', cls: 'b1' }, { from: 8, to: 10, label: 'E', cls: 'b2' }, { from: 10, to: 13, label: 'D', cls: 'b1' }] }).svg, T('cagedCap'), true);
+      return fig(fretboard({ from: 0, to: 13, width: 600, left: 26, top: 62, dots: dots, label: T('cagedCap'),
+        brackets: [{ from: 0, to: 3, label: 'C', row: 1, cls: 'b1' }, { from: 3, to: 5, label: 'A', row: 0, cls: 'b2' }, { from: 5, to: 8, label: 'G', row: 1, cls: 'b1' }, { from: 8, to: 10, label: 'E', row: 0, cls: 'b2' }, { from: 10, to: 13, label: 'D', row: 1, cls: 'b1' }] }).svg, T('cagedCap'), true);
     },
     triads: function () { return fig(fretboard({ from: 0, to: 10, width: 600, left: 26, dots: [
       { s: 3, f: 0, label: 'G' }, { s: 2, f: 1, label: 'C', cls: 'red' }, { s: 1, f: 0, label: 'E' },

@@ -99,6 +99,10 @@
     'set.over': 'Start over', 'set.overHelp': 'Clears every lesson, song, goal and log in this browser. This cannot be undone.',
     'set.reset': 'Reset all progress',
     'set.lang': 'Language', 'set.langHelp': 'Choose the language for lessons, songs and the whole app.',
+    'set.theme': 'Theme', 'set.themeHelp': 'Auto follows the light or dark setting of your device.',
+    'theme.label': 'Theme', 'theme.auto': 'Auto', 'theme.light': 'Light', 'theme.dark': 'Dark',
+    'theme.toLight': 'Switch to light mode', 'theme.toDark': 'Switch to dark mode',
+      'home.artAlt': 'A watercolor painting of a guitarist playing an electric guitar, head down, paint flying off the strings',
 
     'toast.lessonDone': 'Lesson complete.', 'toast.unlocked1': '1 new song unlocked.', 'toast.unlockedN': '{n} new songs unlocked.',
     'toast.time': 'Time! Enter how many changes you made.', 'toast.noAudio': 'This browser cannot play audio.',
@@ -290,6 +294,10 @@
     'set.over': 'Recomeçar', 'set.overHelp': 'Apaga todas as aulas, músicas, metas e registros deste navegador. Não dá para desfazer.',
     'set.reset': 'Apagar todo o progresso',
     'set.lang': 'Idioma', 'set.langHelp': 'Escolha o idioma das aulas, das músicas e do app inteiro.',
+    'set.theme': 'Tema', 'set.themeHelp': 'O automático segue o modo claro ou escuro do seu aparelho.',
+    'theme.label': 'Tema', 'theme.auto': 'Automático', 'theme.light': 'Claro', 'theme.dark': 'Escuro',
+    'theme.toLight': 'Mudar para o modo claro', 'theme.toDark': 'Mudar para o modo escuro',
+      'home.artAlt': 'Pintura em aquarela de um guitarrista tocando uma guitarra elétrica, cabeça baixa, tinta saltando das cordas',
 
     'toast.lessonDone': 'Aula concluída.', 'toast.unlocked1': '1 música nova liberada.', 'toast.unlockedN': '{n} músicas novas liberadas.',
     'toast.time': 'Tempo! Digite quantas trocas você fez.', 'toast.noAudio': 'Este navegador não consegue tocar áudio.',

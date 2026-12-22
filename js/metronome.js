@@ -55,6 +55,8 @@
       this.running = false;
       clearInterval(timer);
       timer = null;
+      // clicks already queued a moment ahead are cut by pausing the audio clock
+      if (ctx && ctx.state === 'running' && ctx.suspend) ctx.suspend();
     };
 
     this.toggle = function () {

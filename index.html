@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FretPath · Guitar, zero to advanced</title>
   <meta name="description" content="A research-based guitar course from your first day to advanced: lessons with goals, a practice routine, a metronome and a song ladder from easiest to hardest. In English and Brazilian Portuguese.">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f2ead9">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2ead9'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%231b1814' stroke-width='4'/%3E%3Cpath d='M20 50V14h24M20 31h18' fill='none' stroke='%231b1814' stroke-width='7'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23d6402b'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf8f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='34' r='26' fill='%23ef8a3c' opacity='.55'/%3E%3Ccircle cx='38' cy='28' r='20' fill='%23d2493a' opacity='.5'/%3E%3Cpath d='M22 52V14c8-2 16-2 24 0M22 33c6-1 11-1 16 0' fill='none' stroke='%2322263a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <script src="js/theme.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#view">Skip to content</a>
@@ -19,7 +20,7 @@
         <span class="wm-fret">Fret</span><span class="wm-path">Path</span>
       </a>
       <p class="mast-tag" id="tagline">A guitar course, zero to advanced</p>
-      <div id="lang" class="mast-lang"></div>
+      <div class="mast-tools"><button id="theme-btn" class="theme-btn" data-action="theme-toggle" type="button"></button><div id="lang" class="mast-lang"></div></div>
     </div>
     <nav id="nav" class="mast-nav" aria-label="Main"></nav>
   </header>
@@ -36,17 +37,17 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript">FretPath needs JavaScript to run. Everything stays in your browser.</p></noscript>
 
-  <script src="js/data/chords.js?v=2"></script>
-  <script src="js/data/lessons.js?v=2"></script>
-  <script src="js/data/songs.js?v=2"></script>
-  <script src="js/data/method.js?v=2"></script>
-  <script src="js/i18n.js?v=2"></script>
-  <script src="js/data/pt-lessons.js?v=2"></script>
-  <script src="js/data/pt-songs.js?v=2"></script>
-  <script src="js/localize.js?v=2"></script>
-  <script src="js/core.js?v=2"></script>
-  <script src="js/art.js?v=2"></script>
-  <script src="js/metronome.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data/chords.js?v=3"></script>
+  <script src="js/data/lessons.js?v=3"></script>
+  <script src="js/data/songs.js?v=3"></script>
+  <script src="js/data/method.js?v=3"></script>
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/data/pt-lessons.js?v=3"></script>
+  <script src="js/data/pt-songs.js?v=3"></script>
+  <script src="js/localize.js?v=3"></script>
+  <script src="js/core.js?v=3"></script>
+  <script src="js/art.js?v=3"></script>
+  <script src="js/metronome.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

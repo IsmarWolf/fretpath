@@ -35,7 +35,9 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
-    back: '<path d="M20 12H5M11 6l-6 6 6 6"/>'
+    back: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'
   };
   function icon(name, cls) {
     return '<svg class="icon ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>';
@@ -154,10 +156,11 @@
     var readySongs = FP.songs.filter(function (s) { return FP.songReady(s, st) && st.songs[s.id] !== 'learned'; }).slice(0, 5);
     var nextSongs = readySongs.length ? readySongs : FP.songs.filter(function (s) { return s.level <= Math.max(1, p.currentLevel); }).slice(0, 5);
 
+    var art = '<div class="hero-art" role="img" aria-label="' + esc(T('home.artAlt')) + '"></div>';
     var hero = cur
       ? '<section class="hero" style="--c:' + lv.color + '">' +
-          '<div class="hero-num"><small>' + esc(T('home.next')) + '</small><span>' + pad2(num(cur.id)) + '</span><small>' + esc(T('home.lessonOf', { n: num(cur.id), total: FP.lessons.length })) + '</small></div>' +
           '<div class="hero-body">' +
+            '<p class="hero-next"><span class="hero-n">' + pad2(num(cur.id)) + '</span><span class="hero-next-t"><b>' + esc(T('home.next')) + '</b><small>' + esc(T('home.lessonOf', { n: num(cur.id), total: FP.lessons.length })) + '</small></span></p>' +
             '<p class="kicker">' + levelTag(lv.id) + '</p>' +
             '<h1>' + esc(cur.title) + '</h1>' +
             '<p class="lead">' + esc(cur.summary) + '</p>' +
@@ -166,9 +169,9 @@
               '<a class="btn primary" href="#/lesson/' + cur.id + '">' + esc(T('home.open')) + ' ' + icon('arrow') + '</a>' +
               '<a class="btn" href="#/practice">' + esc(T('home.practise')) + '</a>' +
             '</div>' +
-          '</div>' +
+          '</div>' + art +
         '</section>'
-      : '<section class="hero"><div class="hero-num"><span>' + icon('check') + '</span></div><div class="hero-body"><p class="kicker">' + esc(T('home.done.eyebrow')) + '</p><h1>' + esc(T('home.done.title')) + '</h1><p class="lead">' + esc(T('home.done.lead')) + '</p></div></section>';
+      : '<section class="hero"><div class="hero-body"><p class="hero-next"><span class="hero-n">' + icon('check') + '</span></p><p class="kicker">' + esc(T('home.done.eyebrow')) + '</p><h1>' + esc(T('home.done.title')) + '</h1><p class="lead">' + esc(T('home.done.lead')) + '</p></div>' + art + '</section>';
 
     var neck = '<section class="neck-wrap"><div class="neck-head-row"><h2 class="label">' + esc(T('home.neck')) + '</h2><span class="mono">' + esc(T('home.lessonsOf', { done: p.done, total: p.total })) + '</span></div>' + neckProgress(p) + '</section>';
 
@@ -214,7 +217,7 @@
     FP.levels.forEach(function (lv) {
       var lp = p.byLevel[lv.id];
       var lessons = FP.lessons.filter(function (l) { return l.level === lv.id; });
-      html += '<section class="level" style="--c:' + lv.color + '">' +
+      html += '<section class="level" data-lv="' + lv.id + '" style="--c:' + lv.color + '">' +
         '<div class="level-head">' +
           '<span class="level-num">' + lv.id + '</span>' +
           '<div class="level-title"><p class="kicker mono">' + esc(T('level.n', { n: lv.id })) + ' · ' + esc(lv.span) + '</p><h2>' + esc(lv.name) + '</h2><p class="muted">' + esc(lv.tagline) + '</p></div>' +
@@ -267,7 +270,7 @@
     var total = l.practice.reduce(function (a, b) { return a + b.min; }, 0);
 
     return '<a href="#/path" class="crumb">' + icon('back') + ' ' + esc(T('lesson.back')) + '</a>' +
-      '<article class="lesson" style="--c:' + lv.color + '">' +
+      '<article class="lesson" data-lv="' + lv.id + '" style="--c:' + lv.color + '">' +
         '<header class="lesson-head">' +
           '<span class="lesson-num">' + pad2(num(l.id)) + '</span>' +
           '<div>' +
@@ -531,10 +534,26 @@
     }).join('') + '</div>';
   }
 
+  function themeSwitch() {
+    var cur = FP.theme ? FP.theme.choice : 'auto';
+    return '<div class="lang big" role="group" aria-label="' + esc(T('theme.label')) + '">' + ['auto', 'light', 'dark'].map(function (k) {
+      return '<button data-action="theme" data-theme-choice="' + k + '" class="' + (cur === k ? 'on' : '') + '" aria-pressed="' + (cur === k) + '">' + esc(T('theme.' + k)) + '</button>';
+    }).join('') + '</div>';
+  }
+  function themeButton() {
+    var b = doc.getElementById('theme-btn');
+    if (!b || !FP.theme) return;
+    var dark = FP.theme.current === 'dark';
+    b.innerHTML = icon(dark ? 'sun' : 'moon');
+    b.setAttribute('aria-label', T(dark ? 'theme.toLight' : 'theme.toDark'));
+    b.setAttribute('title', T(dark ? 'theme.toLight' : 'theme.toDark'));
+  }
+
   function viewSettings() {
     return head(T('set.title'), T('set.lead')) +
       '<div class="grid-2">' +
         '<section class="panel"><h2>' + esc(T('set.lang')) + '</h2><p class="muted small">' + esc(T('set.langHelp')) + '</p>' + langSwitch('big') + '</section>' +
+        '<section class="panel"><h2>' + esc(T('set.theme')) + '</h2><p class="muted small">' + esc(T('set.themeHelp')) + '</p>' + themeSwitch() + '</section>' +
         '<section class="panel"><h2>' + esc(T('set.backup')) + '</h2><p class="muted small">' + esc(T('set.backupHelp')) + '</p>' +
           '<div class="row gap wrap"><button class="btn primary" data-action="export">' + esc(T('set.export')) + '</button><label class="btn">' + esc(T('set.import')) + '<input type="file" accept="application/json,.json" data-action="import" hidden></label></div></section>' +
         '<section class="panel"><h2>' + esc(T('set.over')) + '</h2><p class="muted small">' + esc(T('set.overHelp')) + '</p><button class="btn danger" data-action="reset">' + esc(T('set.reset')) + '</button></section>' +
@@ -560,6 +579,7 @@
       default: html = viewHome(); name = '';
     }
     var view = doc.getElementById('view');
+    if (view.getAttribute('data-route') === 'practice' && name !== 'practice') stopSounds();
     view.innerHTML = html;
     view.setAttribute('data-route', name);
     doc.querySelectorAll('[data-nav]').forEach(function (a) {
@@ -574,6 +594,18 @@
     var y = root.scrollY;
     route();
     if (keepScroll) root.scrollTo(0, y);
+  }
+
+  /* Everything that can make a sound lives on the Practice screen. Leaving that
+   * screen, or hiding the tab, stops the metronome and both timers, so nothing
+   * keeps clicking or beeping where you can't see it. The routine keeps its place. */
+  function stopSounds() {
+    var any = metro.running || routine.running || omc.running;
+    if (metro.running) metro.stop();
+    if (routine.running) { routine.running = false; clearInterval(routine.timer); }
+    if (omc.running) { omc.running = false; clearInterval(omc.timer); }
+    updateMini();
+    return any;
   }
 
   /* ── routine timer ─────────────────────────────────── */
@@ -630,6 +662,16 @@
     if (!t || t.tagName === 'FORM' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'checkbox')) return;
     var a = t.getAttribute('data-action');
     switch (a) {
+      case 'theme-toggle':
+        FP.theme.toggle();
+        themeButton();
+        if (doc.getElementById('view').getAttribute('data-route') === 'settings') rerender(true);
+        break;
+      case 'theme':
+        FP.theme.set(t.getAttribute('data-theme-choice'));
+        themeButton();
+        rerender(true);
+        break;
       case 'lang':
         FP.i18n.set(t.getAttribute('data-lang'));
         buildChrome();
@@ -818,14 +860,20 @@
       return '<a href="#/' + n.route + '" data-nav="' + n.route + '">' + icon(n.icon) + '<span>' + esc(T(n.key)) + '</span></a>';
     }).join('');
     doc.getElementById('lang').innerHTML = langSwitch();
+    themeButton();
     doc.getElementById('tagline').textContent = T('brand.tag');
     doc.getElementById('foot-saved').textContent = T('foot.saved');
     var skip = doc.querySelector('.skip');
     if (skip) skip.textContent = T('skip');
   }
 
+  if (FP.theme) FP.theme.onChange = function () { themeButton(); if (doc.getElementById('view').getAttribute('data-route') === 'settings') rerender(true); };
   buildChrome();
   root.addEventListener('hashchange', function () { route(); root.scrollTo(0, 0); });
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden && stopSounds() && doc.getElementById('view').getAttribute('data-route') === 'practice') rerender(true);
+  });
+  root.addEventListener('pagehide', stopSounds);
   route();
 
   FP.app = { store: store, route: route, metro: metro, rebuild: function () { buildChrome(); route(); } };

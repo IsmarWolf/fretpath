@@ -8,7 +8,7 @@ Every drawing on the site was checked this way. It was rendered without its capt
 
 Checked on 2026-12-22, English, light theme, then looked at again in dark mode and in Portuguese.
 
-**Result:** 59 pictures from 58 drawing slots plus the home page painting. 59 pass. 10 were redrawn (4 earlier in the day, 6 in this round). None was dropped.
+**Result:** 59 drawings (58 in the lessons plus the home page painting; two of them have two panels, so 61 pictures in all). All 59 pass. 10 were redrawn (4 earlier in the day, 6 in this round). None was dropped.
 
 Confidence is the reviewer's own: high, medium or low.
 

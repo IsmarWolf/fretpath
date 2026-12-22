@@ -6,6 +6,7 @@
   var STORAGE_KEY = 'fretpath.v1';
 
   /* ── helpers ─────────────────────────────────────────── */
+  function tr(key, vars, fallback) { return FP.t ? FP.t(key, vars) : fallback; }
   function esc(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -83,12 +84,12 @@
     var base = maxF > frets ? minF : 1;
 
     var out = [];
-    out.push('<svg class="chord-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(chord.name) + ' chord diagram">');
+    out.push('<svg class="chord-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(tr('svg.chord', { name: chord.name }, chord.name + ' chord diagram')) + '">');
     // nut or base fret label
     if (base === 1) {
       out.push('<rect x="' + padX + '" y="' + (padTop - 4) + '" width="' + gridW + '" height="4" rx="1" class="nut"/>');
     } else {
-      out.push('<text x="' + (padX - 6) + '" y="' + (padTop + stepY * 0.65) + '" class="base-fret" text-anchor="end">' + base + 'fr</text>');
+      out.push('<text x="' + (padX - 6) + '" y="' + (padTop + stepY * 0.65) + '" class="base-fret" text-anchor="end">' + base + esc(tr('svg.fr', null, 'fr')) + '</text>');
     }
     // frets
     for (var f = 0; f <= frets; f++) {
@@ -141,7 +142,7 @@
     var stepY = 20;
     var w = padL + count * cellW + 10;
     var h = padT + stepY * 5 + 26;
-    var out = ['<svg class="scale-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(scale.name) + ' diagram">'];
+    var out = ['<svg class="scale-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(tr('svg.scale', { name: scale.name }, scale.name + ' diagram')) + '">'];
     var names = ['E', 'A', 'D', 'G', 'B', 'e'];
     // strings: draw high e at top like tab
     for (var r = 0; r < 6; r++) {
@@ -280,7 +281,7 @@
       exportJSON: function () { return JSON.stringify(state, null, 2); },
       importJSON: function (text) {
         var parsed = JSON.parse(text);
-        if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) throw new Error('This file is not a FretPath backup.');
+        if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) throw new Error(tr('err.notBackup', null, 'This file is not a FretPath backup.'));
         state = normalise(parsed);
         save();
       },
@@ -346,7 +347,7 @@
   };
 
   FP.searchLink = function (song) {
-    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + ' guitar lesson');
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist + ' ' + tr('search.suffix', null, 'guitar lesson'));
   };
 
   FP.STORAGE_KEY = STORAGE_KEY;

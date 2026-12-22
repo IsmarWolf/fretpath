@@ -15,7 +15,7 @@
       span: 'Your first day',
       tagline: 'Get the guitar in tune, in your hands, and stop worrying about doing it wrong.',
       milestone: 'You can tune, hold the guitar, read a chord chart and a tab line.',
-      color: '#7dd3fc'
+      color: '#274b7a'
     },
     {
       id: 1,
@@ -23,7 +23,7 @@
       span: 'Weeks 1 to 6',
       tagline: 'Eight open chords, steady strumming and your first real songs.',
       milestone: 'Play 8 open chords (A, C, D, E, G, Am, Dm, Em) and change between any two in time with a slow beat.',
-      color: '#fbbf24'
+      color: '#d6402b'
     },
     {
       id: 2,
@@ -31,7 +31,7 @@
       span: 'Months 2 to 5',
       tagline: 'F chord, power chords, the blues, your first scale and your first solo.',
       milestone: 'Play a 12-bar blues with a shuffle, a song with an F chord, and a short pentatonic solo.',
-      color: '#fb7185'
+      color: '#c98a12'
     },
     {
       id: 3,
@@ -39,7 +39,7 @@
       span: 'Months 5 to 10',
       tagline: 'Barre chords anywhere, fingerpicking, bends, and the whole neck in pentatonic.',
       milestone: 'Play any major or minor chord as a barre, fingerpick a full song, and solo across all five pentatonic boxes.',
-      color: '#a78bfa'
+      color: '#2f6e5f'
     },
     {
       id: 4,
@@ -47,7 +47,7 @@
       span: 'Months 10 to 18',
       tagline: 'Understand the fretboard: CAGED, triads, 7th chords, modes and real phrasing.',
       milestone: 'Find any chord five ways with CAGED, comp a jazz-blues with 7th voicings, and improvise using the chord tones.',
-      color: '#34d399'
+      color: '#7a3e6c'
     },
     {
       id: 5,
@@ -55,7 +55,7 @@
       span: '18 months and beyond',
       tagline: 'Speed, extended harmony and your own voice. This stage never really ends.',
       milestone: 'Transcribe a solo by ear, play a piece at full tempo with clean technique, and write something that sounds like you.',
-      color: '#f472b6'
+      color: '#1b1814'
     }
   ];
 

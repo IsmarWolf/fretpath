@@ -4,6 +4,8 @@
 
 FretPath is a guitar course you open in a web browser. It tells you exactly what to play next, why it matters and how you will know you have it, then gives you the tools to practise it and a ladder of real songs to play along the way.
 
+It is also available in **Brazilian Portuguese** (switch EN / PT-BR at the top of the page).
+
 It was built from research into how the best-known courses order their material and what learning science says about practice. That research is in [RESEARCH.md](RESEARCH.md), and every choice made from it is explained in [DECISIONS.md](DECISIONS.md).
 
 ## How to open it
@@ -21,7 +23,7 @@ Your progress (lessons done, checklists, songs, practice log, goals) is saved in
 | --- | --- |
 | **Home** | Your next lesson and its goal, overall progress, practice streak, minutes this week and the next songs on the ladder. |
 | **Path** | 37 lessons in 6 levels, from *Day One* to *Advanced*, each level ending in a clear milestone. |
-| **Lesson** | A short explanation (only what you need), numbered steps, chord and scale diagrams, a "you have it when…" checklist, a timed practice routine and the songs it unlocks. |
+| **Lesson** | A short explanation (only what you need) with original drawings, numbered steps, chord and scale diagrams, a "you have it when…" checklist, a timed practice routine and the songs it unlocks. |
 | **Practice** | A routine timer that walks through the lesson's blocks, a One-Minute Changes timer with a progress chart, a metronome with tap tempo, and a practice log. |
 | **Songs** | 101 songs from easiest to hardest guitar part, grouped by level. Each lists the skills it uses, why it is at that spot, the lesson after which you are ready, and a link to search for a video lesson. Mark songs as learning or learned. |
 | **Goals** | The level milestones plus your own goals with optional dates. |
@@ -49,11 +51,16 @@ The ladder lists songs by title and artist only. **No tabs, chords sheets or lyr
 
 ```
 index.html          page shell
-css/styles.css      all styling (dark theme, responsive, no external fonts)
+css/styles.css      all styling (songbook style, responsive)
+fonts/              self-hosted fonts and their licences (SIL OFL)
 js/data/lessons.js  levels and lessons
 js/data/songs.js    the song ladder
 js/data/chords.js   chord shapes and scale diagrams
 js/data/method.js   practice principles and the session template
+js/data/pt-*.js     Brazilian Portuguese translation of the course
+js/i18n.js          interface text in English and Portuguese
+js/localize.js      applies the chosen language to the course data
+js/art.js           the lesson illustrations, drawn as SVG
 js/core.js          storage, progress, streaks, diagrams (no DOM needed)
 js/metronome.js     Web Audio metronome and tap tempo
 js/app.js           screens, routing and interaction
@@ -72,6 +79,11 @@ npm test
 ```
 
 The tests check the course data (every lesson complete, every chord and scale it names exists, songs in order and unlocked by a real lesson, every principle cites a source), the storage and progress logic, and they render every screen of the real page in a simulated browser (jsdom), clicking through lessons, songs, goals and the practice log.
+
+## Credits
+
+- Fonts: [Fraunces](https://github.com/undercasetype/Fraunces), [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [IBM Plex Mono](https://github.com/IBM/plex), all under the SIL Open Font License 1.1 (licence texts in `fonts/`).
+- All illustrations are original, drawn in code for this project.
 
 ## Limits
 

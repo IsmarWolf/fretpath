@@ -2,37 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0f1a">
-  <meta name="description" content="FretPath: a research-based guitar course from your first day to advanced, with goals, practice tools and a song ladder.">
-  <title>FretPath · Guitar from zero to advanced</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbbf24'/%3E%3Cpath d='M20 46V18h24M20 32h18' stroke='%230b0f1a' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FretPath · Guitar, zero to advanced</title>
+  <meta name="description" content="A research-based guitar course from your first day to advanced: lessons with goals, a practice routine, a metronome and a song ladder from easiest to hardest. In English and Brazilian Portuguese.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2ead9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2ead9'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%231b1814' stroke-width='4'/%3E%3Cpath d='M20 50V14h24M20 31h18' fill='none' stroke='%231b1814' stroke-width='7'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23d6402b'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#view">Skip to content</a>
-  <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="#/">
-        <span class="logo" aria-hidden="true">F</span>
-        <span><b>FretPath</b><small>Guitar, zero to advanced</small></span>
+  <header class="masthead">
+    <div class="mast-top">
+      <a class="wordmark" href="#/" aria-label="FretPath">
+        <span class="wm-fret">Fret</span><span class="wm-path">Path</span>
       </a>
-      <nav id="nav" class="nav" aria-label="Main"></nav>
-      <div id="mini-timer" class="mini-timer" hidden></div>
-      <p class="side-foot">Progress is saved in this browser.</p>
-    </aside>
-    <main id="view" class="view" tabindex="-1"></main>
-  </div>
+      <p class="mast-tag" id="tagline">A guitar course, zero to advanced</p>
+      <div id="lang" class="mast-lang"></div>
+    </div>
+    <nav id="nav" class="mast-nav" aria-label="Main"></nav>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="colophon">
+    <span class="mono" id="foot-saved">Progress is saved in this browser.</span>
+    <span class="mono">FretPath · <a href="https://github.com/IsmarWolf/fretpath" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+
+  <div id="mini-timer" class="mini-timer" hidden></div>
   <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="noscript">FretPath needs JavaScript turned on.</p></noscript>
+  <noscript><p class="noscript">FretPath needs JavaScript to run. Everything stays in your browser.</p></noscript>
 
   <script src="js/data/chords.js"></script>
   <script src="js/data/lessons.js"></script>
   <script src="js/data/songs.js"></script>
   <script src="js/data/method.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data/pt-lessons.js"></script>
+  <script src="js/data/pt-songs.js"></script>
+  <script src="js/localize.js"></script>
   <script src="js/core.js"></script>
+  <script src="js/art.js"></script>
   <script src="js/metronome.js"></script>
   <script src="js/app.js"></script>
 </body>

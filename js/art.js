@@ -30,8 +30,29 @@
     return line(x1, y1, x2 - Math.cos(a) * head * 0.6, y2 - Math.sin(a) * head * 0.6, cls || 'a-ink') +
       '<polygon points="' + n(x2) + ',' + n(y2) + ' ' + n(p1[0]) + ',' + n(p1[1]) + ' ' + n(p2[0]) + ',' + n(p2[1]) + '" class="' + (red ? 'a-red' : 'a-inkf') + '"/>';
   }
-  /* label with a thin leader line to a point */
-  function callout(tx, ty, px, py, s, anchor) {
+  /* split a label into lines of at most max characters, at spaces */
+  function wrapWords(s, max) {
+    var out = [], cur = '';
+    String(s).split(' ').forEach(function (w) {
+      if (cur && (cur + ' ' + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  /* several lines of text, one under the other */
+  function textLines(x, y, s, cls, anchor, max, lh) {
+    return wrapWords(s, max).map(function (l, i) { return text(x, y + i * lh, l, cls, anchor); }).join('');
+  }
+  /* label with a thin leader line to a point; with max, the label wraps onto more lines */
+  function callout(tx, ty, px, py, s, anchor, max) {
+    if (max && String(s).length > max) {
+      var ls = wrapWords(s, max);
+      var lw = Math.max.apply(null, ls.map(function (l) { return l.length; })) * 7.1;
+      var lx0 = anchor === 'end' ? tx - lw : anchor === 'middle' ? tx - lw / 2 : tx;
+      var lsx = px > lx0 + lw ? lx0 + lw + 4 : px < lx0 ? lx0 - 4 : Math.min(Math.max(px, lx0 + 4), lx0 + lw - 4);
+      var lsy = px > lx0 + lw || px < lx0 ? ty - 4 : (py < ty ? ty - 14 : ty + (ls.length - 1) * 15 + 4);
+      return line(lsx, lsy, px, py, 'a-thin') + circle(px, py, 2.2, 'a-inkf') + textLines(tx, ty, s, 'a-t', anchor, max, 15);
+    }
     var w = String(s).length * 7.1;
     var x0 = anchor === 'end' ? tx - w : anchor === 'middle' ? tx - w / 2 : tx;
     var x1 = x0 + w;
@@ -148,7 +169,7 @@
         out.push(circle(x, top + 31, 6, 'a-hollow'));
       }
       out.push(text(x, top + 90, c, beat ? 'a-tb' : 'a-ts', 'middle'));
-      if (o.marks && o.marks[i]) out.push(text(x, top + 104, o.marks[i], 'a-tred', 'middle'));
+      if (o.marks && o.marks[i]) out.push(text(x, top + 104, o.marks[i], String(o.marks[i]).length * 7.2 > cw * 0.7 ? 'a-tred a-tiny' : 'a-tred', 'middle'));
     });
     return svg(W, H, out.join(''), o.label);
   }
@@ -231,7 +252,7 @@
     b.push(path('M488 80 L560 70 L566 122 L488 112 Z', 'a-ink a-head'));
     [500, 520, 540].forEach(function (x, i) { var y1 = 78 - i * 3.3, y2 = 114 + i * 3.2; b.push(circle(x, y1 - 10, 6, 'a-ink')); b.push(circle(x, y2 + 10, 6, 'a-ink')); b.push(line(x, y1 - 4, x, y1 + 2, 'a-thin')); b.push(line(x, y2 - 2, x, y2 + 4, 'a-thin')); });
     for (var s = 0; s < 6; s++) b.push(line(80, 87 + s * 3.6, 486, 87 + s * 3.6, 'a-str'));
-    b.push(callout(540, 30, 530, 58, T('headstock'), 'start'));
+    b.push(callout(596, 30, 530, 58, T('headstock'), 'end'));
     b.push(callout(588, 150, 548, 128, T('tuners'), 'end'));
     b.push(callout(470, 150, 485, 110, T('nut'), 'end'));
     b.push(callout(400, 40, 420, 84, T('frets'), 'middle'));
@@ -276,7 +297,7 @@
     b.push(text(320, 62, T('higher'), 'a-t', 'start'));
     b.push(text(320, 112, T('loosen'), 'a-tb', 'start'));
     b.push(text(320, 130, T('lower'), 'a-t', 'start'));
-    b.push(text(320, 168, T('tuneUp'), 'a-serif', 'start'));
+    b.push(textLines(320, 164, T('tuneUp'), 'a-serif', 'start', 30, 19));
     return svg(600, 196, b.join(''), T('tuningCap'));
   }
 
@@ -299,9 +320,9 @@
     b.push(path('M176 84 Q250 92 340 84', 'a-ink thick'));
     b.push(circle(342, 84, 6, 'a-ink'));
     // labels
-    b.push(callout(430, 30, 400, 62, T('neckUp'), 'start'));
+    b.push(callout(590, 30, 410, 60, T('neckUp'), 'end'));
     b.push(callout(40, 40, 160, 64, T('shoulders'), 'start'));
-    b.push(callout(40, 110, 196, 116, T('forearm'), 'start'));
+    b.push(callout(14, 112, 196, 116, T('forearm'), 'start', 16));
     b.push(callout(330, 200, 236, 166, T('waistOnLeg'), 'start'));
     b.push(callout(430, 120, 344, 88, T('thumbBehind'), 'start'));
     return svg(600, 246, b.join(''), T('postureCap'));
@@ -315,12 +336,12 @@
     function tip(x, ok, lbl) {
       b.push(path('M' + (x - 14) + ' 40 L' + (x - 14) + ' 84 Q' + x + ' 112 ' + (x + 14) + ' 84 L' + (x + 14) + ' 40', 'a-ink a-skin'));
       b.push(text(x, 30, ok ? '✓' : '✗', ok ? 'a-tgreen big' : 'a-tred big', 'middle'));
-      b.push(text(x, 164, lbl, ok ? 'a-tb' : 'a-t', 'middle'));
+      b.push(textLines(x, 158, lbl, ok ? 'a-tb' : 'a-t', 'middle', 18, 15));
     }
     tip(302, true, T('justBehind'));
     tip(140, false, T('middleGap'));
     tip(520, false, T('onTop'));
-    return svg(600, 180, b.join(''), T('pressCap'));
+    return svg(600, 190, b.join(''), T('pressCap'));
   }
 
   function pickGripFig() {
@@ -404,7 +425,7 @@
     for (var i = 0; i < 6; i++) b.push(line(104 + i * 2, 60 + i * 16, 136 - i * 2, 60 + i * 16, 'a-thin'));
     var bx = 230;
     [0, 1, 2, 3].forEach(function (k) { b.push(circle(bx + k * 50, 86, k === 0 ? 14 : 10, k === 0 ? 'a-red' : 'a-dot')); b.push(text(bx + k * 50, 120, String(k + 1), 'a-tb', 'middle')); });
-    b.push(text(bx - 14, 160, T('metroNote'), 'a-serif', 'start'));
+    b.push(textLines(bx - 14, 150, T('metroNote'), 'a-serif', 'start', 40, 20));
     return svg(600, 190, b.join(''), T('metroCap'));
   }
 
@@ -432,7 +453,7 @@
       b.push(path('M' + x + ' ' + (y + 0) + ' h136 v' + (34) + '', 'a-ink'));
       b.push(rect(x, y, 136, 190 - y, 'a-step', 0));
       b.push(text(x + 12, y + 22, String(i + 1), 'a-tred big', 'start'));
-      b.push(text(x + 34, y + 22, s, 'a-tb', 'start'));
+      b.push(textLines(x + 34, y + 20, s, 'a-tb', 'start', 11, 15));
     });
     return svg(600, 196, b.join(''), cap);
   }
@@ -482,7 +503,7 @@
     b.push(path(d, 'a-red-s'));
     pts.forEach(function (p, i) { b.push(circle(60 + i * 50, 170 - (p - 60) * 4, 4, 'a-inkf')); b.push(text(60 + i * 50, 186, p + '', 'a-ts', 'middle')); });
     b.push(text(50, 30, 'bpm', 'a-ts', 'start'));
-    b.push(text(330, 60, T('ladderNote'), 'a-serif', 'middle'));
+    b.push(text(250, 50, T('ladderNote'), 'a-serif', 'middle'));
     return svg(600, 196, b.join(''), T('ladderCap'));
   }
 
@@ -506,7 +527,7 @@
         return path('M' + (fx(5) - 30) + ' ' + sy(3) + ' L' + (fx(7) - 18) + ' ' + sy(3) + ' Q' + fx(7) + ' ' + (sy(3) - 30) + ' ' + (fx(7) + 18) + ' ' + sy(3), 'a-red-s') +
           circle(fx(7), sy(3) - 18, 8.5, 'a-dot') + text(fx(7), sy(3) - 14, '7', 'a-tdot', 'middle') +
           arrow(fx(7) + 26, sy(3) + 4, fx(7) + 26, sy(3) - 30, 'a-red-s', 7) +
-          text(fx(9) + 18, sy(1) - 6, T('matchFirst'), 'a-ts', 'start');
+          text(556, sy(1) - 6, T('matchFirst'), 'a-ts', 'end');
       }] });
     return fb.svg;
   }
@@ -526,7 +547,7 @@
       dots: [{ s: 3, f: 5, cls: 'hollow', label: '◇' }, { s: 3, f: 7, cls: 'hollow', label: '◇' }, { s: 3, f: 12, cls: 'red', label: '◇' }],
       extra: [function (fx, sy) {
         var x5 = fx(5) + 0, out = '';
-        [[5, T('h5')], [7, T('h7')], [12, T('h12')]].forEach(function (p) { out += text(fx(p[0]), sy(6) + 44, p[1], 'a-ts', 'middle'); });
+        [[5, T('h5')], [7, T('h7')], [12, T('h12')]].forEach(function (p) { out += p[0] === 12 ? text(fx(12) + 14, sy(6) + 44, p[1], 'a-ts', 'end') : text(fx(p[0]), sy(6) + 44, p[1], 'a-ts', 'middle'); });
         return out + text(fx(1), sy(1) - 8, T('touchLightly'), 'a-ts', 'start') + (x5 ? '' : '');
       }], bottom: 52 });
     return fb.svg;

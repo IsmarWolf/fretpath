@@ -72,6 +72,10 @@ The whole course can be read in Brazilian Portuguese: interface, all 37 lessons,
 - Song titles stay in their original language; only the note on why each song is at its spot is translated.
 - The tests fail if any lesson, step, check, song note or interface string is missing in either language.
 
+## Updates reach visitors straight away
+
+The stylesheet and scripts are linked with a version number (`?v=2`). GitHub Pages lets browsers cache files for a while, so without it a returning visitor could get the new page with old scripts. Bump the number in `index.html` when you change a script or the stylesheet.
+
 ## Testing
 
 - Automated: `npm test` checks the data, the logic and renders every screen of the real page in jsdom, including clicking through lessons, songs, goals and the practice log.

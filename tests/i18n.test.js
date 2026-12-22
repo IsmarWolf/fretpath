@@ -25,7 +25,7 @@ function boot(opts) {
   opts = opts || {};
   let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) =>
-    '<script>' + fs.readFileSync(path.join(ROOT, src), 'utf8') + '</script>');
+    '<script>' + fs.readFileSync(path.join(ROOT, src.split('?')[0]), 'utf8') + '</script>');
   const errors = [];
   const dom = new JSDOM(html, {
     url: 'https://fretpath.test/index.html',

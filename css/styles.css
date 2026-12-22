@@ -34,7 +34,7 @@
   --skin: #f3dcc4;         /* hands in drawings */
   --skin-2: #e6c4a4;       /* the near finger or thumb, a shade deeper */
   --lv1: #34477a; --lv2: #c8432f; --lv3: #b97f12; --lv4: #2f6e5f; --lv5: #7a3e6c; --lv6: #22263a;
-  --grain-op: .32;
+  --grain-op: .18;
   --grain-blend: multiply;
   --soft: 0 1px 2px rgba(34, 38, 58, .06), 0 6px 18px -10px rgba(34, 38, 58, .25);
   --c: var(--red);
@@ -347,6 +347,7 @@ input[type=range] { width: 100%; accent-color: var(--red); margin: 1rem 0; }
 .a-faint { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .a-red { fill: var(--red); stroke: var(--red); stroke-width: 1.5; }
 .a-red-s { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
+.a-green-s { fill: none; stroke: var(--green); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .a-red-s.thick { stroke-width: 3.4; }
 .a-ghost-s { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: .55; }
 .a-dot { fill: var(--ink); }
@@ -357,9 +358,16 @@ input[type=range] { width: 100%; accent-color: var(--red); margin: 1rem 0; }
 .a-green { fill: var(--green); }
 .a-paper { fill: var(--card); }
 .a-body { fill: var(--paper-3); }
+.a-body2 { fill: var(--wood); }
 .a-neck { fill: var(--wood); }
 .a-head { fill: var(--wood); }
 .a-skin { fill: var(--skin); stroke: var(--ink); stroke-width: 2; }
+.a-skinf { fill: var(--skin); }
+.a-skinf2 { fill: var(--skin-2); }
+.a-tube-o { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.a-tube-f { fill: none; stroke: var(--skin); stroke-linecap: round; stroke-linejoin: round; }
+.a-tube-f2 { fill: none; stroke: var(--skin-2); stroke-linecap: round; stroke-linejoin: round; }
+.a-tube-f3 { fill: none; stroke: var(--paper-3); stroke-linecap: round; stroke-linejoin: round; }
 .a-skin2 { fill: var(--skin-2); stroke: var(--ink); stroke-width: 2; }
 .a-str { stroke: var(--ink-2); stroke-width: 1.1; }
 .a-str-big { stroke: var(--ink); stroke-linecap: round; }

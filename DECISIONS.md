@@ -47,20 +47,43 @@ JustinGuitar's page describes the exercise but sets no number. FretPath uses abo
 - **This ordering is a judgement**, not a measurement. Two songs a few places apart may feel swapped to you; that is expected. The ladder is a route, not a rulebook.
 - **No tabs, chord sheets or lyrics** are included. Each song has a "Find a lesson" link that searches YouTube for "<title> <artist> guitar lesson".
 
-## Look and feel: a printed songbook
+## Look and feel: a hand-painted watercolor
 
-The first version used a generic dark dashboard look. It worked, but it looked like every other app template. The redesign picks one style and uses it everywhere: **an old printed songbook or tour poster**. Cream paper, black ink, flat rectangles with a hard offset shadow, and three print colours (signal red, mustard and a deep green, with an ink blue for Level 0).
+The second version was a printed songbook (cream paper, hard shadows). It was tidy but still felt like a template. The current look aims for something that makes you want to pick up the guitar: **loose, expressive watercolor**, the way a painter sketches a musician in a few minutes.
 
-- **Why this style:** guitar learning lives on paper for most people, in chord books, tab sheets and gig posters. Ink-on-paper also makes chord boxes and tab, which are drawn as line art, look at home instead of pasted in.
-- **Type:** Fraunces (a soft, slightly quirky serif) for headings and big numbers, Atkinson Hyperlegible for body text because it was designed for readability, and IBM Plex Mono for labels, counts and tab. All three are under the SIL Open Font License and are **self-hosted** in `/fonts` with their licence files, so the site makes no requests to font services.
+- **What makes watercolor read as human:** washes that bleed into white paper with soft, slightly darker edges where the pigment dries; a limited palette per piece; a dark figure with some edges lost into the background; dry-brush strokes that break up on the paper grain; spatter; and plenty of white space. These cues came from studying how watercolor illustrators work and from Tyler Hobbs' write-up on simulating watercolor in code.
+- **How it is made:** `tools/paint.py` and `tools/paint_pieces.py` (Python, numpy and Pillow) paint the pictures offline and save them as WebP in `assets/`. A wash is a polygon deformed again and again (recursive midpoint displacement), stacked 30 to 100 times at about 4% opacity and masked by random circles, which is Hobbs' method. Paint multiplies into the paper like real pigment, so overlaps get darker; light details on dark paint are laid opaquely, like gouache. Paper grain is added in the browser with an SVG `feTurbulence` filter.
+- **The guitarist on the home page is original**, painted by that code from a plan (about 7.5 heads tall, guitar at a strumming angle). No reference picture was copied or traced. The same image works in both themes.
+- **Honest limits:** code-made watercolor gets close but is not a real painting. It is a little more even and "cut out" than a painter's hand. If that ever bothers you, real CC0 or CC-BY watercolor art could replace `assets/hero-warm.webp`, with credit.
+- **Type:** Caveat Brush (a hand-lettered brush script) for headings and big numbers, Atkinson Hyperlegible for body text because it was designed for readability, and IBM Plex Mono for labels, counts and tab. All three are under the SIL Open Font License and are **self-hosted** in `/fonts` with their licence files, so the site makes no requests to font services.
+- **Calm where you learn:** lesson panels stay plain white cards, and the lesson drawings stay clear ink line art. The paint is for headings, the home page and the mood, not for the diagrams you study.
 - **Progress as a guitar neck:** the home screen draws the whole course as frets on a neck, one fret per lesson, filled in with the level colour as you finish them.
 - **Layout:** a masthead with the nav on desktop; on phones the nav scrolls sideways and a bottom tab bar keeps the five main screens one tap away.
+
+## Dark mode
+
+- A sun and moon button in the header, and a Theme panel in Settings (Auto, Light, Dark). Auto follows the system setting. A manual choice is saved under its own key (`fretpath.theme`), separate from progress, so it never touches saved data.
+- Dark is a deep indigo "night wash" of the same look: indigo paper, cream ink, the accent colours lifted so they stay readable, and the paper grain blended as light instead of shadow. Every drawing takes its colours from CSS variables, so all of them follow the theme.
+
+## Sounds stop when you leave practice
+
+The metronome and the routine timer used to keep running after you left the Practice screen. They now stop when you go to any other screen, when the tab is hidden, and when the page closes, and the audio engine is suspended so nothing keeps ticking in the background.
 
 ## Illustrations: drawn in code, all original
 
 Every lesson has one or more drawings (about 60 in total): parts of the guitar, posture, where to press, how to read a chord box and tab, strum patterns, palm muting, the 12-bar form, bends, the pentatonic boxes across the neck, CAGED, triads, sweep and tapping, and more. They are SVG drawings generated by `js/art.js` in the same ink style, so they stay sharp at any size, cost almost nothing to load, and translate with the rest of the text.
 
 No photos or third-party images are used. That avoids licensing questions entirely and keeps every picture consistent.
+
+### How the hand and body drawings are made and checked
+
+The first drawings of hands (holding the pick, pressing a string) were too abstract to recognise. They were redrawn with a method taken from recent work on getting language models to draw good 2D vector images (Chat2SVG, arXiv 2411.16602; Render-in-the-Loop, arXiv 2604.20730):
+
+1. **Plan before drawing:** the one thing the picture must teach, the clearest viewpoint, and the parts with real proportions (a hand has a palm, four fingers with three segments each, a thumb with two).
+2. **Build from simple parts:** fingers and arms are "tubes" (an outline stroke with a skin stroke on top), each part has an id comment in `js/art.js`, and parts are layered back to front.
+3. **Render and fix:** each drawing was rendered to PNG at 1x and 2x, in light and dark, and corrected over at least two rounds.
+4. **Blind check:** each picture, with every word removed, was shown to a fresh reviewer who had not seen the plan, with one question: "What does this picture show?". Results are in `BLINDCHECK.md`. A drawing that fails is removed until it passes.
+
 
 ## Português do Brasil (PT-BR)
 

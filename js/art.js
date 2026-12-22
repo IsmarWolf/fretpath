@@ -301,61 +301,130 @@
     return svg(600, 196, b.join(''), T('tuningCap'));
   }
 
+  /* Sitting posture, seen from the front. Plan (head = 1 unit = 44px): seated figure about
+     5 units tall; shoulders 2.3 units wide; the guitar body across the lap with its waist on the
+     player's right leg, the neck rising a little to the viewer's right. Order back to front:
+     chair, shins, torso, head, fretting arm, guitar, fretting hand, strumming arm on top. */
   function postureFig() {
     var b = [];
-    // chair
-    b.push(line(150, 170, 270, 170, 'a-ink')); b.push(line(160, 170, 150, 236, 'a-ink')); b.push(line(262, 170, 272, 236, 'a-ink')); b.push(line(150, 170, 140, 80, 'a-ink'));
-    // figure: head, back, thigh, shin
-    b.push(circle(176, 50, 20, 'a-ink'));
-    b.push(path('M170 72 Q160 120 166 166', 'a-ink thick'));
-    b.push(path('M166 166 L262 162', 'a-ink thick'));
-    b.push(path('M262 162 L270 232 L292 234', 'a-ink thick'));
-    // guitar on the thigh, neck slightly up
-    b.push(path('M206 112 C188 112 182 132 192 146 C198 154 196 162 206 170 C222 184 250 178 256 160 C262 144 252 136 254 126 C258 108 238 96 226 104 C218 110 214 112 206 112 Z', 'a-ink a-body'));
-    b.push(circle(226, 142, 7, 'a-ink'));
-    b.push(path('M240 112 L390 64 L394 74 L246 124 Z', 'a-ink a-neck'));
-    b.push(path('M390 64 L420 54 L428 66 L394 74 Z', 'a-ink a-head'));
-    // arms
-    b.push(path('M172 86 Q196 120 228 130', 'a-ink thick'));
-    b.push(path('M176 84 Q250 92 340 84', 'a-ink thick'));
-    b.push(circle(342, 84, 6, 'a-ink'));
-    // labels
-    b.push(callout(590, 30, 410, 60, T('neckUp'), 'end'));
-    b.push(callout(40, 40, 160, 64, T('shoulders'), 'start'));
-    b.push(callout(14, 112, 196, 116, T('forearm'), 'start', 16));
-    b.push(callout(330, 200, 236, 166, T('waistOnLeg'), 'start'));
-    b.push(callout(430, 120, 344, 88, T('thumbBehind'), 'start'));
+    // id chair: legs and seat edge showing under the player
+    b.push(line(126, 176, 274, 176, 'a-ink')); b.push(line(132, 176, 124, 238, 'a-ink')); b.push(line(268, 176, 276, 238, 'a-ink'));
+    // id shins and feet
+    b.push(tube([[164, 172], [158, 228]], 20, 3)); b.push(tube([[236, 172], [242, 228]], 20, 3));
+    b.push(path('M144 228 Q158 220 172 230 L170 238 L142 238 Z', 'a-ink a-inkf')); b.push(path('M228 230 Q242 220 256 228 L258 238 L230 238 Z', 'a-ink a-inkf'));
+    // id thighs: seen end-on, knees toward the viewer
+    b.push(path('M144 150 L144 176 Q164 186 184 176 L184 150 Z', 'a-ink a-body')); b.push(path('M216 150 L216 176 Q236 186 256 176 L256 150 Z', 'a-ink a-body'));
+    // id torso: shoulders to hips, a shirt
+    b.push(path('M150 70 Q200 58 250 70 Q258 74 258 90 L246 160 L154 160 L142 90 Q142 74 150 70 Z', 'a-ink a-body'));
+    // id head and neck
+    b.push(rect(192, 52, 16, 14, 'a-skin'));
+    b.push(circle(200, 34, 20, 'a-skin'));
+    b.push(path('M181 30 Q186 12 202 13 Q218 13 220 30 Q210 22 196 24 Q186 26 181 30 Z', 'a-inkf'));
+    // id fretting arm: upper arm down from the left shoulder, forearm up to the neck
+    b.push(tube([[250, 80], [278, 134], [352, 96]], 18));
+    // id guitar body: figure eight lying across the lap, lower bout on the player's right leg
+    b.push(path('M140 150 C124 124 140 100 168 104 C182 106 186 114 196 112 C206 110 212 98 232 100 C254 102 262 124 254 140 C248 152 238 154 236 164 C234 180 214 196 186 194 C150 192 132 172 140 150 Z', 'a-ink a-body2'));
+    b.push(circle(208, 132, 12, 'a-ink'));
+    b.push(rect(158, 158, 26, 7, 'a-inkf', 2));
+    // id neck and headstock: rising to the right
+    b.push(path('M236 112 L432 64 L436 76 L240 126 Z', 'a-ink a-neck'));
+    b.push(path('M432 64 L470 56 L476 70 L436 76 Z', 'a-ink a-head'));
+    b.push(line(240, 119, 434, 70, 'a-str'));
+    // id fretting hand: wraps the neck, fingers over the top
+    b.push(path('M340 84 Q352 72 368 78 Q372 90 362 100 Q348 104 340 96 Z', 'a-skin'));
+    // id strumming arm: shoulder, elbow out to the side, forearm resting on the top edge, hand over the sound hole
+    b.push(tube([[150, 80], [126, 122], [196, 134]], 18));
+    b.push(circle(200, 136, 10, 'a-skin'));
+    b.push(callout(590, 30, 468, 58, T('neckUp'), 'end'));
+    b.push(callout(20, 40, 152, 72, T('shoulders'), 'start'));
+    b.push(callout(20, 112, 128, 122, T('forearm'), 'start', 14));
+    b.push(callout(300, 214, 236, 164, T('waistOnLeg'), 'start'));
+    b.push(callout(400, 120, 356, 98, T('thumbBehind'), 'start'));
     return svg(600, 246, b.join(''), T('postureCap'));
   }
 
+  /* Where to press, seen from the side of the neck (headstock to the left). Plan: a strip of
+     fretboard wood with raised metal frets every 170px and one string above them; three
+     fingers come down from above, each bent at two joints with the nail on the far side.
+     Left: too far behind the fret. Middle: just behind the fret (right). Right: on the fret. */
   function fretPressFig() {
     var b = [];
-    b.push(rect(30, 120, 540, 20, 'a-ink a-neck'));
-    [20, 320, 520].forEach(function (x) { b.push(path('M' + (x - 5) + ' 120 Q' + x + ' 108 ' + (x + 5) + ' 120', 'a-ink a-fretwire')); });
-    b.push(line(30, 106, 570, 106, 'a-str'));
-    function tip(x, ok, lbl) {
-      b.push(path('M' + (x - 14) + ' 40 L' + (x - 14) + ' 84 Q' + x + ' 112 ' + (x + 14) + ' 84 L' + (x + 14) + ' 40', 'a-ink a-skin'));
-      b.push(text(x, 30, ok ? '✓' : '✗', ok ? 'a-tgreen big' : 'a-tred big', 'middle'));
-      b.push(textLines(x, 158, lbl, ok ? 'a-tb' : 'a-t', 'middle', 18, 15));
+    var FR = [10, 160, 310, 460, 610];
+    // id fretboard: the wood under the strings
+    b.push(rect(0, 96, 600, 24, 'a-ink a-neck'));
+    // id frets: raised metal wires standing up out of the wood
+    FR.forEach(function (x) { b.push(path('M' + (x - 6) + ' 97 Q' + (x - 6) + ' 86 ' + x + ' 86 Q' + (x + 6) + ' 86 ' + (x + 6) + ' 97 Z', 'a-ink a-fretwire')); });
+    // id string: rests on the fret tops
+    b.push(line(0, 84, 600, 84, 'a-ink'));
+    function finger(x, ok, lbl) {
+      // id finger: three segments, tip resting on the string at x
+      var pts = [[x + 118, -16], [x + 50, 14], [x + 14, 42], [x + 2, 70]];
+      b.push(tube(pts, 26));
+      b.push(crease(pts[1], pts[0], pts[2], 18));
+      b.push(crease(pts[2], pts[1], pts[3], 16));
+      // id nail: on the back of the fingertip
+      b.push(path('M' + (x + 10) + ' 56 Q' + (x + 18) + ' 60 ' + (x + 15) + ' 72', 'a-thin'));
+      // id contact: where the tip pushes the string down
+      b.push(circle(x, 84, 3, ok ? 'a-dot' : 'a-red'));
+      b.push(mark(x, 144, ok));
+      b.push(textLines(x, 166, lbl, ok ? 'a-tb' : 'a-t', 'middle', 16, 15));
     }
-    tip(302, true, T('justBehind'));
-    tip(140, false, T('middleGap'));
-    tip(520, false, T('onTop'));
-    return svg(600, 190, b.join(''), T('pressCap'));
+    finger(76, false, T('middleGap'));
+    finger(294, true, T('justBehind'));
+    finger(460, false, T('onTop'));
+    return svg(600, 200, b.join(''), T('pressCap'));
   }
 
+  /* a drawn check mark (right) or cross (wrong), so it shows in any font */
+  function mark(x, y, ok) {
+    return ok ? path('M' + (x - 7) + ' ' + y + ' L' + (x - 2) + ' ' + (y + 6) + ' L' + (x + 8) + ' ' + (y - 7), 'a-green-s')
+      : line(x - 6, y - 6, x + 6, y + 6, 'a-red-s thick') + line(x + 6, y - 6, x - 6, y + 6, 'a-red-s thick');
+  }
+  /* a finger or arm drawn as a tube: dark outline first, then the skin fill on top.
+     pts: [[x,y],...] joints; w: width; tone: 1 = skin, 2 = deeper skin (the near thumb) */
+  function tube(pts, w, tone) {
+    var d = 'M' + pts.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join(' L');
+    return '<path d="' + d + '" class="a-tube-o" style="stroke-width:' + (w + 4) + 'px"/>' +
+      '<path d="' + d + '" class="a-tube-f' + (tone > 1 ? tone : '') + '" style="stroke-width:' + w + 'px"/>';
+  }
+  /* a short crease across a finger at joint p, at right angles to the finger direction a->b */
+  function crease(p, a, b, len) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / l * len / 2, ny = dx / l * len / 2;
+    return line(p[0] - nx, p[1] - ny, p[0] + nx, p[1] + ny, 'a-thin');
+  }
+
+  /* Pick grip, seen from the thumb side. The right hand hangs over the strings, fingers
+     pointing left, forearm rising to the top right. Plan (index finger = 1 unit = 100px):
+     palm about 1 unit; index segments 0.45 / 0.3 / 0.25; thumb 2 segments, wide at the base.
+     Order back to front: forearm and palm, middle finger tucked behind, index finger curled
+     into a hook, the pick on the side of its last segment, the thumb lying flat on top. */
   function pickGripFig() {
     var b = [];
-    // curled index finger (side)
-    b.push(path('M60 150 Q70 70 150 64 Q210 62 222 100 Q228 126 200 132 Q176 136 170 116 Q164 98 140 104 Q112 112 112 150', 'a-ink a-skin'));
-    // pick
-    b.push(path('M196 112 Q232 120 246 140 Q228 156 206 150 Q194 132 196 112 Z', 'a-red'));
-    // thumb on top
-    b.push(path('M120 96 Q150 70 200 80 Q226 88 222 108 Q218 122 196 118 Q160 110 130 118', 'a-ink a-skin2'));
-    b.push(callout(300, 150, 238, 144, T('tipShows'), 'start'));
-    b.push(callout(300, 70, 210, 90, T('thumbFlat'), 'start'));
-    b.push(callout(300, 110, 186, 128, T('sideOfIndex'), 'start'));
-    return svg(600, 180, b.join(''), T('pickCap'));
+    // id strings: three guitar strings under the hand
+    [214, 224, 234].forEach(function (y) { b.push(line(20, y, 300, y, 'a-str')); });
+    // id forearm+palm: one skin shape; only the outer edges get a line, the arm runs off the top
+    b.push(path('M120 60 C160 48 220 50 250 58 L300 -2 L404 -2 L292 118 C262 150 200 162 160 150 C134 140 112 104 120 60 Z', 'a-skinf'));
+    b.push(path('M120 60 C160 48 220 50 250 58 L300 -2', 'a-ink'));
+    b.push(path('M404 -2 L292 118 C262 150 206 160 176 154', 'a-ink'));
+    // id middle finger: curled in behind the index, its tip tucked against the palm
+    b.push(tube([[160, 70], [122, 110], [126, 152], [156, 158]], 24));
+    // id index finger: knuckle, middle joint, last joint, tip: a hook that opens to the right
+    var ix = [[140, 64], [90, 104], [86, 148], [122, 162]];
+    b.push(tube(ix, 28));
+    b.push(crease(ix[1], ix[0], ix[2], 18));
+    // id pick: a rounded triangle on the side of the last index segment, tip down to the strings
+    b.push(path('M90 148 Q112 141 133 148 Q126 176 106 200 Q99 207 93 199 Q83 176 90 148 Z', 'a-red'));
+    // id thumb: its top edge runs back into the heel of the palm; it lies flat across the pick
+    b.push(path('M110 136 C150 128 206 118 248 112 C266 110 280 118 285 126 C262 148 206 160 176 154 C150 158 126 162 108 164 C90 162 92 140 110 136 Z', 'a-skinf2'));
+    b.push(path('M285 126 C280 118 266 110 248 112 C206 118 150 128 110 136 C92 140 90 162 108 164 C126 162 150 158 176 154', 'a-ink'));
+    // id thumb joint and thumbnail
+    b.push(path('M172 128 Q176 140 174 152', 'a-thin'));
+    b.push(path('M104 140 Q116 134 132 136 Q130 144 112 146 Z', 'a-thin'));
+    b.push(callout(20, 24, 76, 116, T('sideOfIndex'), 'start', 24));
+    b.push(callout(330, 150, 214, 142, T('thumbFlat'), 'start'));
+    b.push(callout(330, 196, 106, 190, T('tipShows'), 'start'));
+    return svg(600, 244, b.join(''), T('pickCap'));
   }
 
   function chordBoxGuide() {
@@ -382,18 +451,44 @@
     return svg(600, 136, b.join(''), T('tabCap'));
   }
 
+  /* Palm muting, seen from the side of the guitar (bridge on the right). Plan: the guitar top
+     as a slab, a bridge with its saddle, strings running over the saddle; the picking hand
+     seen from the little-finger side, its outer edge lying on the strings right at the saddle,
+     fingers curled with the pick touching the strings. Under it, a green zone (at the bridge)
+     and a red zone (too far in toward the neck). */
   function palmMuteFig() {
     var b = [];
-    b.push(rect(20, 120, 560, 14, 'a-ink a-body'));
-    b.push(rect(420, 96, 18, 24, 'a-inkf', 2));
-    b.push(line(20, 100, 438, 100, 'a-str'));
-    b.push(path('M330 60 Q380 40 440 70 Q460 84 446 96 Q400 106 340 96 Z', 'a-ink a-skin'));
-    b.push(rect(280, 80, 60, 30, 'a-band red', 0));
-    b.push(rect(400, 80, 56, 30, 'a-band green', 0));
-    b.push(text(310, 150, T('tooFar'), 'a-t', 'middle'));
-    b.push(text(428, 172, T('atBridge'), 'a-tb', 'middle'));
-    b.push(text(118, 92, T('handEdge'), 'a-serif', 'middle'));
-    return svg(600, 182, b.join(''), T('palmCap'));
+    // id guitar top
+    b.push(rect(0, 132, 600, 16, 'a-ink a-body'));
+    // id bridge and saddle
+    b.push(rect(396, 112, 84, 20, 'a-ink a-head', 4));
+    b.push(rect(408, 100, 8, 12, 'a-ink a-paper'));
+    // id strings: over the saddle, then down into the bridge
+    b.push(path('M0 100 L412 100 L462 116', 'a-ink'));
+    // id forearm+hand: outer edge of the palm lies on the strings at the saddle
+    b.push(path('M330 52 C346 40 400 38 466 34 L500 -2 L604 -2 L604 40 L502 86 C480 96 446 99 404 99 L350 99 Z', 'a-skinf'));
+    b.push(path('M330 52 C346 40 400 38 466 34 L500 -2', 'a-ink'));
+    b.push(path('M604 40 L502 86 C480 96 446 99 404 99 L352 99', 'a-ink'));
+    // id curled fingers: ring and little finger folded in, seen from the little-finger side
+    b.push(tube([[356, 58], [318, 66], [312, 88], [334, 96]], 18));
+    b.push(tube([[372, 74], [344, 80], [340, 94], [360, 99]], 16));
+    // id pick: held under the thumb tip, point on the strings
+    b.push(path('M292 78 L316 80 L301 100 Z', 'a-red'));
+    // id thumb: lies along the top, its tip over the pick
+    b.push(tube([[404, 46], [346, 42], [306, 74]], 18, 2));
+    // id zones: where the hand edge should and should not rest
+    function zone(x1, x2, ok, lbl) {
+      var y = 164;
+      b.push(line(x1, y, x2, y, ok ? 'a-green-s' : 'a-red-s'));
+      b.push(line(x1, y - 6, x1, y + 6, ok ? 'a-green-s' : 'a-red-s'));
+      b.push(line(x2, y - 6, x2, y + 6, ok ? 'a-green-s' : 'a-red-s'));
+      b.push(mark((x1 + x2) / 2 - 70, 186, ok));
+      b.push(text((x1 + x2) / 2 - 56, 191, lbl, ok ? 'a-tb' : 'a-t', 'start'));
+    }
+    zone(392, 446, true, T('atBridge'));
+    zone(170, 330, false, T('tooFar'));
+    b.push(callout(20, 124, 380, 99, T('handEdge'), 'start'));
+    return svg(600, 204, b.join(''), T('palmCap'));
   }
 
   function pimaFig() {

@@ -86,8 +86,8 @@ The tests check the course data (every lesson complete, every chord and scale it
 
 ## Credits
 
-- Fonts: [Fraunces](https://github.com/undercasetype/Fraunces), [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [IBM Plex Mono](https://github.com/IBM/plex), all under the SIL Open Font License 1.1 (licence texts in `fonts/`).
-- All illustrations are original, drawn in code for this project.
+- Fonts: [Caveat Brush](https://fonts.google.com/specimen/Caveat+Brush), [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) and [IBM Plex Mono](https://github.com/IBM/plex), all under the SIL Open Font License 1.1 (licence texts in `fonts/`).
+- All illustrations are original, drawn in code for this project. The watercolor pictures in `assets/` are painted by `tools/paint.py` and `tools/paint_pieces.py` (run them with Python 3, numpy and Pillow).
 
 ## Limits
 
